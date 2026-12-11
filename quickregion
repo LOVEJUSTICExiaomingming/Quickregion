@@ -1,0 +1,26 @@
+procedure（quickregion()
+wd1= getCurrentWindow()
+ProcessCellName = list(“pch5” “pch5_nbl” “nch5” “nch5_nbl”)
+TopInstName = geGetInstHier()
+TopInstName = strcat(TopInstName,"/")
+cv1 = geGetEditCellView()
+ProbeInstName = setof(inst cv～>instances member(inst～>cellName ProcessCellName))～>name
+foreach(probename ProbeInstName
+completeName = strcat(TopInstName,probename)
+region = OP(completeName "region")
+if(region ==2
+  then geAddInstProbe(wd1 list("y3" "drawing") completeName)
+)
+if(region ==3
+  then geAddInstProbe(wd1 list("y4" "drawing") completeName)
+)
+if(region ==1
+  then geAddInstProbe(wd1 list("y0" "drawing") completeName)
+)
+if(region ==0
+  then geAddInstProbe(wd1 list("y1" "drawing") completeName)
+)
+if(region ==4
+  then geAddInstProbe(wd1 list("y5" "drawing") completeName)
+)
+）
